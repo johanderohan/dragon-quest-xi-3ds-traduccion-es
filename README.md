@@ -6,11 +6,21 @@ Ficha del proyecto, capturas y más traducciones al castellano en **[Parches en 
 
 Traducción del japonés al español de España de la edición de Nintendo 3DS de *Dragon Quest XI*. Permite jugar en 2D y 3D y recorrer el Laberinto del Tiempo con los cronolinos.
 
-**[Descargar la versión 1.0](../../releases/tag/v1.0)**
+**[Descargar la versión 1.0.1](../../releases/tag/v1.0.1)**
+
+## Actualizar desde la versión 1.0
+
+**LayeredFS**. Cierra el juego y sustituye únicamente `code.ips` por el del nuevo ZIP. En Luma3DS está en `luma/titles/0004000000199200/`. En Azahar está en la carpeta de mods del título. Conserva la carpeta `romfs` y tus partidas.
+
+**XDELTA**. La versión 1.0 sin mods no se ve afectada por este fallo de LayeredFS. Si quieres actualizar, vuelve a aplicar el parche nuevo sobre la imagen japonesa original.
 
 ## Estado
 
 En revisión. Traducción asistida por IA, pendiente de una partida completa y de revisión humana independiente. El parche se ha preparado para el juego japonés base, revisión 00. Se necesitan el juego y una copia de seguridad de las partidas.
+
+En la versión 1.0.1 se probó el registro de «Eleven» en una partida nueva de Azahar 2126 y el cambio de nombre de un cronolino con las dos páginas del teclado. Con Eleven se comprobaron también los menús de combate en 2D y 3D. Se verificaron los dos archivos de descarga. La corrección está pendiente de confirmación en consola física.
+
+### Pruebas de la versión 1.0
 
 - Azahar 2126 en Linux con LayeredFS, desde una partida nueva. Se escribió José, se recorrió el inicio de la aventura y se completó el combate de los limos tras cambiar de 2D a 3D. Se comprobó el regreso al diálogo de Gema.
 - Galópolis en una partida de prueba. Compra y equipamiento de un estoque, venta de una planta medicinal, guardado en la segunda ranura y recarga tras reiniciar. Se conservaron los 120 G y el arma. Cambio a 3D en la iglesia y consulta del mapa y de los atributos.
@@ -39,7 +49,7 @@ Para desactivar la traducción, retira los archivos instalados. Conserva una cop
 Descarga el archivo `.xdelta`. Comprueba la huella de tu imagen y aplica el parche con Delta Patcher o xdelta3. Elige un destino distinto del original.
 
 ```sh
-xdelta3 -d -s original.3ds Dragon-Quest-XI-3DS-ES-v1.0.xdelta castellano.3ds
+xdelta3 -d -s original.3ds Dragon-Quest-XI-3DS-ES-v1.0.1.xdelta castellano.3ds
 ```
 
 Usa la imagen resultante sin activar a la vez el mod de LayeredFS.
@@ -51,13 +61,18 @@ Código de producto `CTR-P-BTZJ`, identificador `0004000000199200`. La imagen ja
 | Archivo | MD5 | SHA-256 |
 |---|---|---|
 | Imagen japonesa descifrada | 4a192f1a5f4f08ea04c72c6e7b8a452b | 0f04b51bc6dc145106fb7bc957fa41991cd02d89e0af2c8775db9d12a37a9b74 |
-| Imagen con XDELTA | 5866bd096c72dc03af4a812bcc313856 | d85e4b4f45ef784f493f4c182ec4cfe79a687470df0c506ef1a75b08d92a9356 |
-| ZIP LayeredFS | — | b530d2fe4623a55fe758dd581a44d2602f0b51b3a3c55760a4cef55050ae481b |
-| Parche XDELTA | abdb7e2fe93d2797748a9cdf9ccad607 | 7700ab909904e42976e5ec35ef68c332089816481132b04a843f5d089ccdbcac |
+| Imagen con XDELTA | 3c0c3db305d74bb3d1065c41a65b3a82 | cea7e91d1d8c615d0ebe5956d2a712d83a9ca66690a4c31b42dadf5869513ff1 |
+| ZIP LayeredFS | — | 96bb6e04036f7d0a5e9c4bcf4a2a48787b8cd3e855d239a263ae60b3fa5d49d8 |
+| Parche XDELTA | e006e6fdbcb1237420c3497ae060ba26 | 7e02797f3417008080b07b46ba16ca41d798a20551804bed87a34f8ac006c445 |
 
 ## Partidas y conjuros
 
 Conviene empezar una partida nueva. Los nombres ya guardados se conservan. Algunos nombres del grupo usan dos letras en una misma celda para caber en los seis espacios del original. Los códigos de resurrección y su teclado mantienen los signos japoneses necesarios para introducirlos.
+
+## Cambios de la versión 1.0.1
+
+- Se corrige una colisión con LayeredFS que afectaba a 23 posiciones del teclado de nombres, incluida la «l» de «Eleven».
+- Se comprobaron los destinos de las 138 teclas y las 84 referencias a textos del ejecutable al simular las escrituras de Luma3DS v13.5. Los archivos de RomFS son idénticos a los de la versión 1.0.
 
 ## Cambios de la versión 1.0
 
