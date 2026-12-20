@@ -6,17 +6,21 @@ Ficha del proyecto, capturas y más traducciones al castellano en **[Parches en 
 
 Traducción del japonés al español de España de la edición de Nintendo 3DS de *Dragon Quest XI*. Permite jugar en 2D y 3D y recorrer el Laberinto del Tiempo con los cronolinos.
 
-**[Descargar la versión 1.0.1](../../releases/tag/v1.0.1)**
+**[Descargar la versión 1.0.2](../../releases/tag/v1.0.2)**
 
-## Actualizar desde la versión 1.0
+## Actualizar desde las versiones 1.0 y 1.0.1
 
-**LayeredFS**. Cierra el juego y sustituye únicamente `code.ips` por el del nuevo ZIP. En Luma3DS está en `luma/titles/0004000000199200/`. En Azahar está en la carpeta de mods del título. Conserva la carpeta `romfs` y tus partidas.
+**LayeredFS**. Cierra el juego y copia `code.ips` y la carpeta `romfs` del nuevo ZIP sobre los anteriores. En Luma3DS están en `luma/titles/0004000000199200/`. En Azahar, en la carpeta de mods del título. Conserva tus partidas.
 
-**XDELTA**. La versión 1.0 sin mods no se ve afectada por este fallo de LayeredFS. Si quieres actualizar, vuelve a aplicar el parche nuevo sobre la imagen japonesa original.
+**XDELTA**. El fallo de las tiendas también afecta a esta instalación. Vuelve a aplicar el parche nuevo sobre la imagen japonesa original.
 
 ## Estado
 
 En revisión. Traducción asistida por IA, pendiente de una partida completa y de revisión humana independiente. El parche se ha preparado para el juego japonés base, revisión 00. Se necesitan el juego y una copia de seguridad de las partidas.
+
+En la versión 1.0.2 se reprodujo en Azahar 2126, con un perfil de 3DS original y la bolsa llena, el bloqueo al vender en la armería de Heliodor, y se comprobó la corrección: se vieron las doce fichas de la lista de venta, se rechazó y después se aceptó la venta de una Simiente de fuerza, y se usaron la compra y el menú de objetos sin accesos a memoria no válida. También se completó un combate en el mapa 2D con subida de nivel. Con la imagen reconstruida sin mods se repitió la lista de venta con la bolsa llena. Se verificaron los dos archivos de descarga. La corrección está pendiente de confirmación en consola física.
+
+### Pruebas de la versión 1.0.1
 
 En la versión 1.0.1 se probó el registro de «Eleven» en una partida nueva de Azahar 2126 y el cambio de nombre de un cronolino con las dos páginas del teclado. Con Eleven se comprobaron también los menús de combate en 2D y 3D. Se verificaron los dos archivos de descarga. La corrección está pendiente de confirmación en consola física.
 
@@ -49,7 +53,7 @@ Para desactivar la traducción, retira los archivos instalados. Conserva una cop
 Descarga el archivo `.xdelta`. Comprueba la huella de tu imagen y aplica el parche con Delta Patcher o xdelta3. Elige un destino distinto del original.
 
 ```sh
-xdelta3 -d -s original.3ds Dragon-Quest-XI-3DS-ES-v1.0.1.xdelta castellano.3ds
+xdelta3 -d -s original.3ds Dragon-Quest-XI-3DS-ES-v1.0.2.xdelta castellano.3ds
 ```
 
 Usa la imagen resultante sin activar a la vez el mod de LayeredFS.
@@ -61,13 +65,18 @@ Código de producto `CTR-P-BTZJ`, identificador `0004000000199200`. La imagen ja
 | Archivo | MD5 | SHA-256 |
 |---|---|---|
 | Imagen japonesa descifrada | 4a192f1a5f4f08ea04c72c6e7b8a452b | 0f04b51bc6dc145106fb7bc957fa41991cd02d89e0af2c8775db9d12a37a9b74 |
-| Imagen con XDELTA | 3c0c3db305d74bb3d1065c41a65b3a82 | cea7e91d1d8c615d0ebe5956d2a712d83a9ca66690a4c31b42dadf5869513ff1 |
-| ZIP LayeredFS | — | 96bb6e04036f7d0a5e9c4bcf4a2a48787b8cd3e855d239a263ae60b3fa5d49d8 |
-| Parche XDELTA | e006e6fdbcb1237420c3497ae060ba26 | 7e02797f3417008080b07b46ba16ca41d798a20551804bed87a34f8ac006c445 |
+| Imagen con XDELTA | 1ce4ce902bf6e77a2920d9da50ee5dec | fb67c4d84494b1508ad018ec01e999cd00ae425d644f7ab5deb0b59b1f70f3e2 |
+| ZIP LayeredFS | — | c345e8a8c407efa4af4f0662f5413fbc438b364c7f80c6febf9108f817ba4607 |
+| Parche XDELTA | 46b36fed64d5e26a31ced839e852cf49 | 372276581ba4a5b8aca3879420f05a1c972256a7e96963c2c53861b6fdd269df |
 
 ## Partidas y conjuros
 
 Conviene empezar una partida nueva. Los nombres ya guardados se conservan. Algunos nombres del grupo usan dos letras en una misma celda para caber en los seis espacios del original. Los códigos de resurrección y su teclado mantienen los signos japoneses necesarios para introducirlos.
+
+## Cambios de la versión 1.0.2
+
+- Se corrige el bloqueo que podía producirse al vender en las tiendas con muchos objetos en la bolsa, como en la armería de Heliodor. Los textos en castellano agotaban la memoria que el juego reserva para la interfaz y, en ese caso, el gestor de memoria del juego original no detecta el fallo y acaba escribiendo sobre otros datos. Se amplía esa reserva en unos 460 KB, que salen de una reserva de bloques pequeños que en las pruebas no llegaba a un tercio de su capacidad, sin cambiar el total de memoria. Si esos bloques se agotan, el juego recurre a la reserva ampliada.
+- Se acorta el aviso al vender objetos que quizá no vuelvas a conseguir.
 
 ## Cambios de la versión 1.0.1
 
