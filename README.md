@@ -6,13 +6,13 @@ Ficha del proyecto, capturas y más traducciones al castellano en **[Parches en 
 
 Traducción del japonés al español de España de la edición de Nintendo 3DS de *Dragon Quest XI*. Permite jugar en 2D y 3D y recorrer el Laberinto del Tiempo con los cronolinos.
 
-**[Descargar la versión 1.0.2](../../releases/tag/v1.0.2)**
+**[Descargar la versión 1.0.3](../../releases/tag/v1.0.3)**
 
-## Actualizar desde las versiones 1.0 y 1.0.1
+## Actualizar desde una versión anterior
 
 **LayeredFS**. Cierra el juego y copia `code.ips` y la carpeta `romfs` del nuevo ZIP sobre los anteriores. En Luma3DS están en `luma/titles/0004000000199200/`. En Azahar, en la carpeta de mods del título. Conserva tus partidas.
 
-**XDELTA**. El fallo de las tiendas también afecta a esta instalación. Vuelve a aplicar el parche nuevo sobre la imagen japonesa original.
+**XDELTA**. Vuelve a aplicar el parche nuevo sobre la imagen japonesa original.
 
 ## Estado
 
@@ -53,7 +53,7 @@ Para desactivar la traducción, retira los archivos instalados. Conserva una cop
 Descarga el archivo `.xdelta`. Comprueba la huella de tu imagen y aplica el parche con Delta Patcher o xdelta3. Elige un destino distinto del original.
 
 ```sh
-xdelta3 -d -s original.3ds Dragon-Quest-XI-3DS-ES-v1.0.2.xdelta castellano.3ds
+xdelta3 -d -s original.3ds Dragon-Quest-XI-3DS-ES-v1.0.3.xdelta castellano.3ds
 ```
 
 Usa la imagen resultante sin activar a la vez el mod de LayeredFS.
@@ -65,13 +65,23 @@ Código de producto `CTR-P-BTZJ`, identificador `0004000000199200`. La imagen ja
 | Archivo | MD5 | SHA-256 |
 |---|---|---|
 | Imagen japonesa descifrada | 4a192f1a5f4f08ea04c72c6e7b8a452b | 0f04b51bc6dc145106fb7bc957fa41991cd02d89e0af2c8775db9d12a37a9b74 |
-| Imagen con XDELTA | 1ce4ce902bf6e77a2920d9da50ee5dec | fb67c4d84494b1508ad018ec01e999cd00ae425d644f7ab5deb0b59b1f70f3e2 |
-| ZIP LayeredFS | — | c345e8a8c407efa4af4f0662f5413fbc438b364c7f80c6febf9108f817ba4607 |
-| Parche XDELTA | 46b36fed64d5e26a31ced839e852cf49 | 372276581ba4a5b8aca3879420f05a1c972256a7e96963c2c53861b6fdd269df |
+| Imagen con XDELTA | 409a0c3cd136d3199f5dbc971e60f919 | a789e6287801f7286846968d2bcf1081743ce91cec09fe0e1cbf2b00ec442c21 |
+| ZIP LayeredFS | — | bd8cf216c50a7877c6c7e0e8c0f984732939aea9d206371ef26d7122b068d42d |
+| Parche XDELTA | 16df7dc06286e32c4563f352aae215bf | 6bb405c3557ce1a9f06eb8991de79610c1ad0278f134711a72021b96702487e7 |
 
 ## Partidas y conjuros
 
 Conviene empezar una partida nueva. Los nombres ya guardados se conservan. Algunos nombres del grupo usan dos letras en una misma celda para caber en los seis espacios del original. Los códigos de resurrección y su teclado mantienen los signos japoneses necesarios para introducirlos.
+
+## Cambios de la versión 1.0.3
+
+- Corregidos los cortes de los nombres de objetos y enemigos en la pantalla inferior de combate, tanto en 2D como en 3D.
+- Los nombres largos se reparten entre dos líneas por el espacio entre palabras. El inventario conserva los nombres completos.
+- Se han traducido los letreros de entrada de 28 localidades y zonas y se ha adaptado la cartela de ubicación desconocida.
+
+En Azahar 2126 se comprobaron en combate las dos vistas con Espada de Peñalabria, Ropa de tela, Planta medicinal, Amuleto de Gema y Cuervo oscuro. También se probó el arranque de la imagen reconstruida sin mods hasta el teclado de nombre.
+
+Se revisaron las 29 cartelas directamente en los archivos gráficos. La partida de prueba ya había visitado Heliodor y el letrero grande no volvió a aparecer al regresar. Falta ver la animación de primera visita en partida.
 
 ## Cambios de la versión 1.0.2
 
